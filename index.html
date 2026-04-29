@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4K Wallpaper - 高清壁纸</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- API Key Setup Overlay -->
+  <div id="apiOverlay" class="overlay">
+    <div class="overlay-card">
+      <h1>4K Wallpaper</h1>
+      <p id="apiStatus">配置 Pexels API Key 解锁在线搜索海量 4K 壁纸（可选）</p>
+      <div class="input-group">
+        <input type="password" id="apiKeyInput" placeholder="粘贴你的 Pexels API Key">
+        <button id="saveApiKey">确认</button>
+      </div>
+      <div class="overlay-actions">
+        <button id="skipApiKey" class="skip-btn">跳过，直接浏览</button>
+        <a href="https://www.pexels.com/api/" target="_blank" rel="noopener" class="hint-link">免费获取 Key（即时开通）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">4K Wallpaper</h1>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="搜索壁纸，例如：山脉、赛博朋克、海洋...">
+        <button id="searchBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+      <button id="changeApiKey" class="key-btn" title="更换 API Key">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Categories -->
+  <nav class="categories">
+    <button class="cat-btn active" data-category="4K Wallpaper">推荐</button>
+    <button class="cat-btn" data-category="Nature 4K">自然</button>
+    <button class="cat-btn" data-category="City 4K">城市</button>
+    <button class="cat-btn" data-category="Abstract 4K">抽象</button>
+    <button class="cat-btn" data-category="Space 4K">太空</button>
+    <button class="cat-btn" data-category="Technology 4K">科技</button>
+    <button class="cat-btn" data-category="Animals 4K">动物</button>
+    <button class="cat-btn" data-category="Minimal 4K">极简</button>
+    <button class="cat-btn" data-category="Anime 4K">动漫</button>
+  </nav>
+
+  <!-- Main Gallery -->
+  <main>
+    <div id="gallery" class="gallery"></div>
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+    </div>
+    <div id="loadMoreWrap" class="load-more-wrap hidden">
+      <button id="loadMore" class="load-more">加载更多</button>
+    </div>
+    <div id="noResults" class="no-results hidden">没有找到相关壁纸</div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <span id="modalPhotographer"></span>
+        <div class="modal-actions">
+          <a id="modalDownload" class="btn btn-primary" download>下载原图</a>
+          <a id="modalOriginal" class="btn btn-outline" target="_blank" rel="noopener">查看原图</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
